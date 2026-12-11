@@ -176,10 +176,10 @@ export default async function ProductPage({
             aria-label="Account navigation"
             className="flex h-9 items-center justify-end gap-6 text-xs !text-white"
           >
-            <Link href="/" className="!text-white hover:!text-white/80">
+            <Link href="/login" className="!text-white hover:!text-white/80">
               Log in
             </Link>
-            <Link href="/" className="!text-white hover:!text-white/80">
+            <Link href="/create-account" className="!text-white hover:!text-white/80">
               Sign up
             </Link>
             <Link href="/" className="!text-white hover:!text-white/80">
@@ -217,7 +217,7 @@ export default async function ProductPage({
                 Market Insights
               </Link>
               <Link
-                href="/"
+                href="/create-account"
                 className="rounded-full !bg-white px-6 py-3 !font-semibold !text-[#3d126b] hover:!bg-[#ede8f5]"
               >
                 Create Account

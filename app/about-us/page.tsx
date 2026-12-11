@@ -20,8 +20,8 @@ export default function AboutUsPage() {
       <header className="sgi-trading-header !absolute !inset-x-0 !top-0 !z-20 !h-[120px] !min-h-0 !border-0 !bg-transparent !p-0">
         <div className="mx-auto flex h-full max-w-6xl flex-col px-3 !py-0">
           <nav aria-label="Account navigation" className="flex h-9 items-center justify-end gap-6 text-xs !text-white">
-            <Link href="/" className="!text-white hover:!text-white/80">Log in</Link>
-            <Link href="/" className="!text-white hover:!text-white/80">Sign up</Link>
+            <Link href="/login" className="!text-white hover:!text-white/80">Log in</Link>
+            <Link href="/create-account" className="!text-white hover:!text-white/80">Sign up</Link>
             <Link href="/" className="!text-white hover:!text-white/80">Demo Account</Link>
             <Link href="/" className="!text-white hover:!text-white/80">Education Centre</Link>
           </nav>
@@ -31,7 +31,7 @@ export default function AboutUsPage() {
               <Link href="/about-us" className="!font-semibold !text-white">About Us</Link>
               <Link href="/#trading-products" className="!text-white hover:!text-white/80">Trading</Link>
               <Link href="/" className="!text-white hover:!text-white/80">Market Insights</Link>
-              <Link href="/" className="rounded-full !bg-white px-6 py-3 !font-semibold !text-[#3d126b] hover:!bg-[#ede8f5]">Create Account</Link>
+              <Link href="/create-account" className="rounded-full !bg-white px-6 py-3 !font-semibold !text-[#3d126b] hover:!bg-[#ede8f5]">Create Account</Link>
             </nav>
             <Link href="/" className="text-sm font-semibold !text-white md:hidden">SGI Home</Link>
           </div>
