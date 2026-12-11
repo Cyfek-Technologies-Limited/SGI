@@ -8,6 +8,15 @@ export default function CapturedHomepage({ markup }: { markup: string }) {
   useEffect(() => {
     const container = root.current;
     if (!container) return;
+
+    const preventPendingNavigation = (event: MouseEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest("a[data-pending-page]")) {
+        event.preventDefault();
+      }
+    };
+    container.addEventListener("click", preventPendingNavigation);
+
     const scripts = Array.from(container.querySelectorAll("script"));
     const loaded: HTMLScriptElement[] = [];
 
@@ -18,7 +27,10 @@ export default function CapturedHomepage({ markup }: { markup: string }) {
       original.replaceWith(script);
       loaded.push(script);
     }
-    return () => loaded.forEach((script) => script.remove());
+    return () => {
+      container.removeEventListener("click", preventPendingNavigation);
+      loaded.forEach((script) => script.remove());
+    };
   }, []);
 
   return <div ref={root} dangerouslySetInnerHTML={{ __html: markup }} />;

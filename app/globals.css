@@ -4,3 +4,36 @@
 :root { color-scheme: light; }
 html { scroll-behavior: smooth; }
 body { margin: 0; }
+
+.sgi-trading-page { position: relative; margin: 0 !important; padding: 0 !important; }
+.sgi-trading-header { position: absolute !important; inset: 0 0 auto !important; z-index: 20 !important; width: 100% !important; height: 120px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+body:has(.sgi-trading-page) { margin-top: 0 !important; }
+body:has(.sgi-about-page) { margin-top: 0 !important; }
+
+.sgi-products {
+  --sgi-purple: #521892;
+  --sgi-purple-deep: #3d126b;
+  --sgi-purple-soft: #ede8f5;
+  scroll-margin-top: 96px;
+  padding: clamp(3.75rem, 7vw, 6rem) 0 clamp(3rem, 5vw, 4.5rem);
+  background: #f4f4f6;
+  border-bottom: 1px solid #dfe1e6;
+}
+
+.sgi-products__heading { margin: 0 auto 3rem; text-align: center; }
+.sgi-products__heading h2 { margin: 0 0 .45rem; color: #20232a; font-size: clamp(1.75rem, 2.2vw, 2.2rem); font-weight: 700; line-height: 1.2; }
+.sgi-products__heading p { margin: 0; color: #718096; font-size: 1rem; }
+.sgi-products__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; max-width: 1240px; margin: 0 auto; }
+.sgi-products__card { position: relative; display: flex; min-height: 284px; flex-direction: column; overflow: hidden; padding: 1.5rem 1.55rem 1.75rem; border-radius: 12px; background: #e9eaed; box-shadow: 0 14px 30px rgb(61 18 107 / 8%); transition: transform .2s ease, box-shadow .2s ease; }
+.sgi-products__card::after { position: absolute; right: 0; bottom: 0; left: 0; height: 6px; background: linear-gradient(90deg, #d4c6e8, #7444b3); content: ""; }
+.sgi-products__card:hover { transform: translateY(-4px); box-shadow: 0 20px 36px rgb(61 18 107 / 14%); }
+.sgi-products__icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 1rem; border-radius: 50%; background: var(--sgi-purple-soft); color: var(--sgi-purple); }
+.sgi-products__icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.sgi-products__card h3 { margin: 0 0 .45rem; color: #26292f; font-size: 1.25rem; font-weight: 700; }
+.sgi-products__card p { margin: 0 0 1rem; color: #6e7a8d; font-size: 1rem; line-height: 1.5; }
+.sgi-products__link { display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; color: var(--sgi-purple-deep); font-weight: 600; text-decoration: none; }
+.sgi-products__link:hover { color: var(--sgi-purple); text-decoration: underline; text-underline-offset: 3px; }
+.sgi-products__link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+
+@media (max-width: 991.98px) { .sgi-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .sgi-products__grid { grid-template-columns: 1fr; gap: 1rem; } .sgi-products__card { min-height: 0; } }
