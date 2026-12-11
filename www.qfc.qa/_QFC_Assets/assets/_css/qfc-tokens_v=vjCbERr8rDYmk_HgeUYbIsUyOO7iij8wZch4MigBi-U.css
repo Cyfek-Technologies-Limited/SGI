@@ -1,0 +1,287 @@
+/* ============================================================================
+   QFC Semantic Design Tokens  —  light + dark (mada / WCAG-AA compliant)
+   ----------------------------------------------------------------------------
+   HOW TO USE
+   1. Load this file AFTER bootstrap/app css so :root wins.
+   2. Components should reference tokens, e.g.:
+        background: var(--surface);  color: var(--text);
+        border: 1px solid var(--border);  background: var(--primary);
+   3. Dark mode is automatic: your existing mada a11y panel already toggles
+      <html class="dark-mode">. No per-component overrides needed — redefining
+      the token VALUES below flips the whole UI.
+   4. Migrate hardcoded colors using QFC-Color-Migration.csv (literal -> token).
+
+   Every foreground/background pair below passes WCAG AA (>=4.5:1 text, >=3:1 UI)
+   in BOTH light and dark. Generated from the component CSS audit.
+   ========================================================================== */
+
+:root {
+  /* ---- light theme (default) ---- */
+  --surface: #ffffff;
+  --surface-2: #f6f4fa;
+  --surface-3: #ece7f0;
+  --text: #1f1a2e;
+  --text-muted: #333333;
+  --text-subtle: #767676;
+  --on-primary: #ffffff;
+  --border: #dee2e6;
+  --border-strong: #a6a6a6;
+  --primary: #25125a;
+  --primary-hover: #1a0d42;
+  --primary-accent: #25125a;
+  --secondary: #d0d0d0;
+  --violet: #3d126b;
+  --purple: #603f83;
+  --accent: #9013fe;
+  --success: #198754;
+  --danger: #dc3545;
+  --warning: #ffc107;
+  --info: #0dcaf0;
+
+  --arabic-font: "Noto Kufi Arabic", "Noto Sans", sans-serif;
+
+  /* ---- QFC-1270: focus ring (see the focus block at the end of this file) ---- */
+  --focus-ring: #25125a;        /* 16:1 on --surface, 15:1 on --surface-2/3 */
+  --focus-ring-halo: #ffffff;   /* under-ring, only used on imagery */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  --carousel-bullet-color: var(--white, #ffffff);
+  --carousel-bullet-size: 9px;
+  --carousel-bullet-active-width: 26px;
+  --carousel-bullet-radius: 12px;
+  --carousel-bullet-opacity: 0.4;
+  --carousel-bullet-gap: 4px;
+  --swiper-pagination-bullet-horizontal-gap: var(--carousel-bullet-gap);
+}
+
+html[dir="rtl"] {
+  /* QFC-1151: Arabic pages use Noto Kufi Arabic instead of Noto Sans */
+  --primary-font: var(--arabic-font);
+  --bs-font-sans-serif: var(--arabic-font);
+}
+
+/* QFC-1204: the language-switcher label is Arabic script even on English (ltr)
+   pages, where --primary-font resolves to Noto Sans — force the Arabic face
+   regardless of the page's own direction. .top-nav is the desktop switcher,
+   .bottom-nav the one in the mobile off-canvas menu. */
+.top-nav a[lang="ar"],
+.bottom-nav a[lang="ar"] {
+  font-family: var(--arabic-font);
+}
+
+html.dark-mode {
+  /* ---- dark theme (mada compliance switch) : the "opposing" colors ---- */
+  --surface: #121212;
+  --surface-2: #1e1e1e;
+  --surface-3: #2d2d2d;
+  --text: #e6e6e6;
+  --text-muted: #b3b3b3;
+  --text-subtle: #9a9a9a;
+  --on-primary: #ffffff;
+  --border: #333333;
+  --border-strong: #4d4d4d;
+  --primary: #7a4fd0;
+  --primary-hover: #8f66e0;
+  --primary-accent: #b79cff;
+  --secondary: #3a3a3a;
+  --violet: #9b6bd6;
+  --purple: #a986cf;
+  --accent: #b06bff;
+  --success: #75d19a;
+  --danger: #f18b93;
+  --warning: #ffd24d;
+  --info: #5ad8f5;
+
+  /* QFC-1270: light-violet ring — 8.4:1 on --surface, 6:1 on --surface-3 */
+  --focus-ring: #b79cff;
+  --focus-ring-halo: #121212;
+
+  /* --------------------------------------------------------------------------
+     Design-system --colors-* tokens (QFC-1143 re-open).
+     These are referenced ~150x across 30 component CSS files but were never
+     defined anywhere, so they always resolved to their inline light-hex
+     fallback — which is exactly why those components stayed light in dark mode.
+     Defining them here (dark scope only) flips every consumer at once. Light
+     mode is untouched: with these undefined in :root, components keep using
+     their inline fallback hex = current production look.
+     -------------------------------------------------------------------------- */
+
+  /* Surfaces — invert white/tinted fills to elevated dark surfaces */
+  --colors-background-base-default: var(--surface-2);
+  --colors-background-base-secondary: var(--surface-3);
+  --colors-background-base-tertiary: var(--surface-2);
+  --colors-background-base-inverse: var(--surface-3);
+  --colors-background-primary-primary-1-subtle: var(--surface-3);
+  --colors-background-primary-primary-1-surface-soft: var(--surface-3);
+  --colors-background-status-success-subtile: var(--surface-3);
+  --colors-background-status-warning-subtile: var(--surface-3);
+  --colors-brand-primary-indigo-indigo-100: var(--surface-3);
+
+  /* Brand fills keep white text — use the mid brand tone, not the light text tint */
+  --colors-background-brand-solid: var(--primary);
+  --colors-background-button-brand: var(--primary);
+  --colors-background-button-default: var(--primary);
+  --colors-background-button-custom: var(--primary);
+  --colors-brand-primary-primary-1: var(--primary);
+
+  /* Text — neutral headings/body go light; brand headings go to the light purple tint */
+  --colors-text-heading-display-default: var(--text);
+  --colors-text-heading-display-secondary: var(--text);
+  --colors-text-heading-display-primary: var(--primary-accent);
+  --colors-text-heading-display-surface: #ffffff;
+  --colors-text-body-default: var(--text);
+  --colors-text-body-primary: var(--text);
+  --colors-text-body-secondary: var(--text-muted);
+  --colors-text-body-subtile: var(--text-subtle);
+  --colors-text-base-default: var(--text);
+  --colors-text-base-subtle: var(--text-subtle);
+  --colors-text-status-error: var(--danger);
+  --colors-text-status-success: var(--success);
+
+  /* Borders */
+  --colors-border-card-subtle: var(--border);
+  --colors-border-card-default: var(--border);
+  --colors-border-card-secondary: var(--border);
+  --colors-border-card-primary: var(--border-strong);
+  --colors-border-secondary: var(--border);
+  --colors-border-base-subtle: var(--border);
+  --colors-border-button-subtile: var(--border-strong);
+  --colors-border-status-success: var(--success);
+}
+
+/* ============================================================================
+   QFC-1270 — Focus visibility
+   (WCAG 2.4.7 Focus Visible, 1.4.11 Non-text Contrast)
+   ----------------------------------------------------------------------------
+   ONE global indicator, driven by the tokens above so it flips with dark mode.
+
+   Why :focus-visible and not :focus — the ring shows for keyboard/AT navigation
+   but not on a mouse click, which is the behaviour the old `outline: none` rules
+   were (badly) reaching for.
+
+   Why an outline and not a box-shadow — ~600 generated `.btn-*:hover, :focus,
+   :active` blocks in these stylesheets set `box-shadow: none` at specificity
+   (0,2,0), which would beat any global box-shadow ring. QFC-1270 stripped
+   `outline: none` out of every one of those blocks, so an outline now has no
+   competitor anywhere and needs no !important.
+
+   Why the colour is a token rather than one fixed value — no single colour clears
+   3:1 against BOTH white and brand purple. Custom properties inherit, so setting
+   `--focus-ring` on a dark surface re-colours every focusable inside it.
+
+   This file is the last stylesheet in QFC_Master.cshtml, so these rules win ties.
+   ========================================================================== */
+
+:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* Brand / dark fills — flip the ring to white. One value covers both themes:
+   16:1 on light-mode brand purple (#25125a), 5.5:1 on the dark-mode tone
+   (#7a4fd0). Selector list derived from the surfaces that actually paint a dark
+   background in these stylesheets, not guessed. */
+.bg-primary,
+.bg-black,
+.bg-purple,
+.bg-dark-purple,
+.bg-violet,
+.bg-dark-grey,
+.bg-light-black,
+.btn-primary,
+.btn-black,
+.btn-purple,
+.btn-dark-purple,
+.btn-violet,
+.btn-dark-grey,
+.btn-light-black,
+.gradient-cta-banner,
+.start-journey .card-journey,
+.start-at-qfc__card,
+.inner-banner-normal,
+.setup,
+.qfc-footer,
+.qfc-skip-link,
+.form-wrapper .primary-btn,
+.updated-primary-btn,
+.taxation-table-section .btn-go,
+.taxation-table-section .filter-toggle-btn {
+    --focus-ring: #ffffff;
+    --focus-ring-halo: #25125a;
+}
+
+/* ...and undo it for light containers nested inside those dark sections, or the
+   ring lands white-on-white. */
+.card,
+.modal-content,
+.offcanvas,
+.dropdown-menu,
+.select2-dropdown,
+.bg-white,
+.bg-light,
+.bg-light-bg {
+    --focus-ring: #25125a;
+    --focus-ring-halo: #ffffff;
+}
+
+/* Those same containers are dark in dark mode, so the reset has to follow theme. */
+html.dark-mode .card,
+html.dark-mode .modal-content,
+html.dark-mode .offcanvas,
+html.dark-mode .dropdown-menu,
+html.dark-mode .select2-dropdown,
+html.dark-mode .bg-white,
+html.dark-mode .bg-light,
+html.dark-mode .bg-light-bg {
+    --focus-ring: #b79cff;
+    --focus-ring-halo: #121212;
+}
+
+/* --purple resolves to #a986cf in dark mode, which puts the white ring at exactly
+   3.00:1 — the floor, with no margin for rounding. Back it with the inner halo so
+   the indicator can't fall below threshold on that one surface. */
+html.dark-mode .bg-purple :focus-visible,
+html.dark-mode .btn-purple:focus-visible {
+    box-shadow: 0 0 0 var(--focus-ring-offset) #25125a;
+}
+
+/* Photographic surfaces — nothing can be guaranteed against arbitrary imagery, so
+   draw a two-tone ring: the halo fills the 0-2px offset gap and the outline sits
+   at 2-4px. Whichever way the photo goes, one of the two rings reads. Safe to use
+   box-shadow here: the specificity ties at (0,2,0) with the `.btn-*` blocks and
+   this file loads last. */
+.hero-banner :focus-visible,
+.inner-banner :focus-visible,
+.banner .slider :focus-visible,
+.igo-cell :focus-visible {
+    box-shadow: 0 0 0 var(--focus-ring-offset) var(--focus-ring-halo);
+}
+
+.hero-banner,
+.inner-banner,
+.banner .slider,
+.igo-cell {
+    --focus-ring: #ffffff;      /* outer ring, 2-4px out */
+    --focus-ring-halo: #25125a; /* inner ring, fills the 0-2px offset gap */
+}
+
+/* Programmatic focus targets. These take focus via tabindex="-1" so the next Tab
+   starts in the right place, but they are page-sized containers — ringing them
+   would outline half the viewport. Elements inside them still ring normally.
+   Documented exceptions to the "no outline: none" rule of QFC-1270. */
+#main-content:focus-visible,
+.modal:focus-visible,
+.modal-content:focus-visible,
+.offcanvas:focus-visible,
+.tab-pane:focus-visible,
+.vertical-tab-rail__panel:focus-visible {
+    outline: none;
+}
+
+@media (forced-colors: active) {
+    /* Windows High Contrast: let the system colour win, keep the geometry. */
+    :focus-visible {
+        outline-color: Highlight;
+    }
+}
